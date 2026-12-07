@@ -1,0 +1,25 @@
+filters:
+  and:
+    - file.inFolder("01_볼트실습/논문노트")
+    - 'type == "논문노트"'
+properties:
+  note.저자:
+    displayName: 저자
+  note.연도:
+    displayName: 연도
+  note.주제:
+    displayName: 주제
+  note.표본수:
+    displayName: 표본수
+views:
+  - type: table
+    name: 논문 목록
+    order:
+      - file.name
+      - 저자
+      - 연도
+      - 주제
+      - 표본수
+    sort:
+      - property: 연도
+        direction: ASC
