@@ -1,0 +1,24 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("01_볼트실습/교보재/예시/기록")
+    - '/^\d{4}-\d{2}-\d{2}$/.matches(file.basename)'
+formulas:
+  요일: 'date(file.basename).format("ddd")'
+  분량: '(file.size / 5).round(0)'
+properties:
+  formula.요일:
+    displayName: 요일
+  formula.분량:
+    displayName: 분량(대략)
+views:
+  - type: table
+    name: 최근 30일
+    order:
+      - file.name
+      - formula.요일
+      - formula.분량
+    sort:
+      - property: file.name
+        direction: DESC
+    limit: 30

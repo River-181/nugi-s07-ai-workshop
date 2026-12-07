@@ -1,0 +1,36 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("01_볼트실습/교보재/예시/진행")
+formulas:
+  마감까지: 'if(마감, (date(마감) - today()).days, "")'
+properties:
+  note.status:
+    displayName: 상태
+  note.마감:
+    displayName: 마감
+  formula.마감까지:
+    displayName: 남은 일수
+views:
+  - type: kanban
+    name: 보드
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - 지금 한다
+      - 계속 간다
+      - 불 줄여 둔다
+    order:
+      - file.name
+      - 마감
+  - type: table
+    name: 마감 임박순
+    order:
+      - file.name
+      - status
+      - 마감
+      - formula.마감까지
+    sort:
+      - property: 마감
+        direction: ASC

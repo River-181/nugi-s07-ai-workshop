@@ -1,0 +1,34 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("01_볼트실습/교보재/예시/클리핑")
+formulas:
+  묵힌날: '(now() - file.ctime).days.round(0)'
+properties:
+  note.by:
+    displayName: 쓴 사람
+  note.status:
+    displayName: 상태
+  formula.묵힌날:
+    displayName: 묵힌 날
+views:
+  - type: table
+    name: 안 읽은 것
+    filters:
+      and:
+        - 'status == "안읽음"'
+    order:
+      - file.name
+      - by
+      - formula.묵힌날
+      - url
+    sort:
+      - property: file.ctime
+        direction: ASC
+  - type: table
+    name: 전체
+    order:
+      - file.name
+      - status
+      - by
+      - created

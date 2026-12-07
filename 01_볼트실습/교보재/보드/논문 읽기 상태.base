@@ -1,0 +1,40 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("01_볼트실습/교보재/예시/논문")
+formulas:
+  상태표시: 'if(status == "완료", "✅ 읽음", if(status == "읽는 중", "👀 읽는 중", "📄 읽을 예정"))'
+properties:
+  file.name:
+    displayName: 논문
+  note.저자:
+    displayName: 저자
+  note.연도:
+    displayName: 연도
+  note.doi:
+    displayName: DOI
+  formula.상태표시:
+    displayName: 상태
+views:
+  - type: table
+    name: 전체
+    order:
+      - file.name
+      - formula.상태표시
+      - 저자
+      - 연도
+      - doi
+    sort:
+      - property: 연도
+        direction: DESC
+  - type: table
+    name: 정보 빠진 논문
+    filters:
+      or:
+        - 'doi == ""'
+        - 'doi == null'
+        - '저자 == null'
+    order:
+      - file.name
+      - 저자
+      - doi

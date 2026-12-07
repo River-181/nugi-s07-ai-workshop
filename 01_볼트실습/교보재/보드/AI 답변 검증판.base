@@ -1,0 +1,29 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("01_볼트실습/교보재/예시/AI답변")
+properties:
+  note.도구:
+    displayName: 도구
+  note.검증:
+    displayName: 검증
+views:
+  - type: table
+    name: 아직 검증 안 한 것
+    filters:
+      and:
+        - '검증 != "완료"'
+    order:
+      - file.name
+      - 도구
+      - 검증
+      - created
+  - type: table
+    name: 전체
+    groupBy:
+      property: 검증
+      direction: ASC
+    order:
+      - file.name
+      - 도구
+      - created

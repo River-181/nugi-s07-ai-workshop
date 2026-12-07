@@ -1,0 +1,37 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("01_볼트실습/교보재/예시")
+formulas:
+  경과일: '(now() - file.ctime).days.round(0)'
+properties:
+  formula.경과일:
+    displayName: 경과일
+views:
+  - type: table
+    name: up 없는 노트
+    filters:
+      and:
+        - 'up == null'
+    order:
+      - file.name
+      - file.folder
+      - formula.경과일
+  - type: table
+    name: 태그 없는 노트
+    filters:
+      and:
+        - 'file.tags.length == 0'
+    order:
+      - file.name
+      - file.folder
+      - formula.경과일
+  - type: table
+    name: 최근 고친 노트
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 10
